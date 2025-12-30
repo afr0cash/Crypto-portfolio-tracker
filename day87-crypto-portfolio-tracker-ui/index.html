@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Portfolio Tracker · Day 87</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="header-left">
+            <h1 class="logo">
+              <span class="logo-icon">₿</span>
+              Crypto Portfolio
+            </h1>
+          </div>
+          <div class="header-right">
+            <button class="icon-btn" id="refresh-btn" title="Refresh prices">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="content-grid">
+          <!-- Portfolio Overview -->
+          <section class="overview-section">
+            <div class="portfolio-stats">
+              <div class="stat-card primary">
+                <div class="stat-label">Total Portfolio Value</div>
+                <div class="stat-value" id="total-value">$0.00</div>
+                <div class="stat-change" id="total-change">
+                  <span class="change-value">+0.00%</span>
+                  <span class="change-amount">$0.00</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">24h Change</div>
+                <div class="stat-value" id="daily-change">+0.00%</div>
+                <div class="stat-subtext" id="daily-amount">$0.00</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Profit/Loss</div>
+                <div class="stat-value" id="total-pl">$0.00</div>
+                <div class="stat-subtext" id="pl-percentage">0.00%</div>
+              </div>
+            </div>
+
+            <!-- Add Coin Form -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Add Coin</h2>
+              </div>
+              <form id="coin-form" class="coin-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="coin-symbol">Symbol</label>
+                    <input
+                      type="text"
+                      id="coin-symbol"
+                      class="form-input"
+                      placeholder="BTC"
+                      required
+                      maxlength="10"
+                      style="text-transform: uppercase;"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="coin-amount">Amount</label>
+                    <input
+                      type="number"
+                      id="coin-amount"
+                      class="form-input"
+                      placeholder="0.00"
+                      step="0.00000001"
+                      min="0"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="coin-price">Buy Price (USD)</label>
+                    <input
+                      type="number"
+                      id="coin-price"
+                      class="form-input"
+                      placeholder="0.00"
+                      step="0.01"
+                      min="0"
+                      required
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Add Coin</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Portfolio Distribution Chart -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Portfolio Distribution</h2>
+              </div>
+              <div class="distribution-chart" id="distribution-chart">
+                <!-- Chart will be dynamically generated -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Coins List -->
+          <section class="coins-section">
+            <div class="section-header">
+              <h2 class="section-title">Your Holdings</h2>
+              <div class="coins-count" id="coins-count">0 coins</div>
+            </div>
+            <div class="coins-table-container">
+              <table class="coins-table">
+                <thead>
+                  <tr>
+                    <th>Coin</th>
+                    <th>Price</th>
+                    <th>Holdings</th>
+                    <th>Value</th>
+                    <th>24h</th>
+                    <th>P/L</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="coins-table-body">
+                  <!-- Coins will be dynamically generated -->
+                </tbody>
+              </table>
+              <div class="empty-state" id="empty-state">
+                <div class="empty-icon">₿</div>
+                <h3 class="empty-title">No coins yet</h3>
+                <p class="empty-text">Add your first cryptocurrency to start tracking</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+
